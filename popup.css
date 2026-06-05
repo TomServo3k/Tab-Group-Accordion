@@ -1,0 +1,160 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #1e1e2e;
+  color: #cdd6f4;
+  width: 240px;
+}
+
+.container {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+h1 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #cba6f7;
+}
+
+.description {
+  font-size: 12px;
+  color: #a6adc8;
+  line-height: 1.4;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle input {
+  display: none;
+}
+
+.slider {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  background: #45475a;
+  border-radius: 10px;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.slider::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  background: #cdd6f4;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.toggle input:checked + .slider {
+  background: #cba6f7;
+}
+
+.toggle input:checked + .slider::after {
+  transform: translateX(16px);
+}
+
+.label-text {
+  font-size: 13px;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #313244;
+}
+
+.suspend-btn {
+  width: 100%;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 6px;
+  background: #45475a;
+  color: #cdd6f4;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+  text-align: center;
+}
+
+.suspend-btn:hover {
+  background: #585b70;
+}
+
+.suspend-btn.active {
+  background: #f38ba8;
+  color: #1e1e2e;
+  font-weight: 600;
+}
+
+.hint {
+  font-size: 11px;
+  color: #a6adc8;
+  min-height: 14px;
+  text-align: center;
+}
+
+.about-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  background: #181825;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.about-panel.hidden {
+  display: none;
+}
+
+.about-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #cba6f7;
+}
+
+.about-desc {
+  color: #cdd6f4;
+}
+
+.about-author {
+  color: #a6adc8;
+}
+
+.about-privacy {
+  color: #a6adc8;
+  font-style: italic;
+}
+
+.about-license,
+.about-github {
+  color: #a6adc8;
+}
+
+.about-panel a {
+  color: #89b4fa;
+  text-decoration: none;
+}
+
+.about-panel a:hover {
+  text-decoration: underline;
+}

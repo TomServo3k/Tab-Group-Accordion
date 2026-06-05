@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tab Group Accordion</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Tab Group Accordion</h1>
+    <p class="description">Collapses other tab groups when you expand one.</p>
+
+    <br/>
+    <label class="toggle">
+      <input type="checkbox" id="enabledToggle">
+      <span class="slider"></span>
+      <span class="label-text">Enabled</span>
+    </label>
+    <br/>
+
+    <!-- <hr> -->
+
+    <button id="suspendBtn" class="suspend-btn">
+      Skip next collapse
+    </button>
+    <p class="hint" id="suspendHint"></p>
+
+    <!-- <hr> -->
+
+    <button id="groupOtherBtn" class="suspend-btn">
+      Group ungrouped tabs as "Other"
+    </button>
+    <p class="hint" id="groupOtherHint"></p>
+
+    <button id="aboutBtn" class="suspend-btn">About</button>
+
+    <div id="aboutPanel" class="about-panel hidden">
+      <p class="about-name">Tab Group Accordion <span id="aboutVersion"></span></p>
+      <p class="about-desc">Keeps your tab bar clean by collapsing other groups when you expand one.</p>
+      <p class="about-author">Copyright &copy; 2026 Tom Faust / Pearl Lane, LLC</p>
+      <p class="about-privacy">This extension stores no user data and makes no network requests.</p>
+      <p class="about-license">Released under the <a id="licenseLink" href="#" target="_blank">MIT License</a></p>
+      <p class="about-github"><a id="githubLink" href="#" target="_blank">GitHub</a></p>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
