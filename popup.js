@@ -21,7 +21,7 @@ toggle.addEventListener("change", () => {
 const aboutBtn = document.getElementById("aboutBtn");
 const aboutPanel = document.getElementById("aboutPanel");
 document.getElementById("aboutVersion").textContent = `v${chrome.runtime.getManifest().version}`;
-const GITHUB_URL = "https://github.com/YOUR_USERNAME/TabGroupAccordion"; // update after creating repo
+const GITHUB_URL = "https://github.com/TomServo3k/Tab-Group-Accordion"; // update after creating repo
 document.getElementById("githubLink").href = GITHUB_URL;
 document.getElementById("githubLink").textContent = "GitHub Repository";
 document.getElementById("licenseLink").href = GITHUB_URL + "/blob/main/LICENSE";
@@ -35,25 +35,34 @@ const groupOtherBtn = document.getElementById("groupOtherBtn");
 const groupOtherHint = document.getElementById("groupOtherHint");
 
 groupOtherBtn.addEventListener("click", async () => {
-  const [currentWindow] = await chrome.windows.getAll({ populate: false }).then(
-    () => chrome.windows.getCurrent()
-  ).then(w => [w]);
+  const currentWindow = await chrome.windows.getCurrent();
+  const allTabs = await chrome.tabs.query({ windowId: currentWindow.id });
+  const allGroups = await chrome.tabGroups.query({ windowId: currentWindow.id });
 
-  // Find all ungrouped tabs in the current window
-  const ungrouped = await chrome.tabs.query({ windowId: currentWindow.id, groupId: -1 });
+  // Find the highest index occupied by any grouped tab so we know where
+  // "right of all groups" begins. If no groups exist, include everything.
+  const groupedTabs = allTabs.filter(t => t.groupId !== -1);
+  const rightmostGroupedIndex = groupedTabs.length > 0
+    ? Math.max(...groupedTabs.map(t => t.index))
+    : -1;
+
+  const ungrouped = allTabs.filter(t =>
+    t.groupId === -1 && t.index > rightmostGroupedIndex
+  );
+
   if (ungrouped.length === 0) {
-    groupOtherHint.textContent = "No ungrouped tabs found.";
+    groupOtherHint.textContent = rightmostGroupedIndex === -1
+      ? "No ungrouped tabs found."
+      : "No ungrouped tabs to the right of existing groups.";
     return;
   }
 
-  // Check if an "Other" group already exists in this window
-  const allGroups = await chrome.tabGroups.query({ windowId: currentWindow.id, title: "Other" });
-  const existingGroup = allGroups[0];
-
+  // Add to existing "Other" group if present, otherwise create a new one
+  const existingOther = allGroups.find(g => g.title === "Other");
   const tabIds = ungrouped.map(t => t.id);
   const groupId = await chrome.tabs.group({
     tabIds,
-    ...(existingGroup ? { groupId: existingGroup.id } : {})
+    ...(existingOther ? { groupId: existingOther.id } : {})
   });
 
   await chrome.tabGroups.update(groupId, { title: "Other", color: "grey", collapsed: true });
